@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#14352a">
+<title>DEMO: sales mockup for Personalized Pest Control (not official)</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="concierge.css">
+<script src="demo-api.js"></script>
+
+<!-- PHOTO & VIDEO SLOTS: put the file in photos/, put its path between the quotes, leave "" to keep the placeholder. -->
+<script>
+window.PC_PHOTOS = {
+  hero:  "",   // their truck/technician or a clean Naples home   e.g. "photos/hero.jpg"
+  video: "",   // 45-second owner/technician video (.mp4)         e.g. "photos/intro-45s.mp4"
+  work1: "",   // technician treating a home exterior              e.g. "photos/work-1.jpg"
+  work2: ""    // technician at a pool cage / lanai                e.g. "photos/work-2.jpg"
+};
+</script>
+
+<style>
+:root{--forest:#14352a;--forest2:#1d4a3a;--ink:#10201a;--mist:#f4f7f3;--stone:#d6ded8;--slate:#56645c;--amber:#f5b82e;--amber-deep:#9a6a00;--green:#2e8b57;--font-heading:Montserrat,"Helvetica Neue",Arial,sans-serif;--font-body:Manrope,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 16px/1.55 var(--font-body);overflow-x:hidden;padding-bottom:84px}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-heading);margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.sec{padding:42px 0}.sec.dark{background:var(--forest);color:#fff}
+.eyebrow{font:800 12px/1 var(--font-heading);letter-spacing:.1em;text-transform:uppercase;color:var(--amber-deep);margin:0 0 10px}
+.dark .eyebrow{color:var(--amber)}
+h2.big{font-size:clamp(1.65rem,6.4vw,2.4rem);line-height:1.1;letter-spacing:-.5px;font-weight:800;margin-bottom:12px}
+.lead{font-size:17px;color:var(--slate);margin:0 0 18px}.dark .lead{color:var(--stone)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:800 16px/1 var(--font-heading);text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:center}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-call{background:var(--amber);color:#1b1500}
+.btn-call:active{background:#ffd066}
+.btn-ghost{background:transparent;color:#fff;border-color:#fff}
+.btn-ghost.on-light{color:var(--ink);border-color:var(--ink)}
+.btns{display:flex;flex-direction:column;gap:12px}
+
+/* DEMO banner: always visible, never hidden */
+.demo{background:#ffe08a;color:#3b2b00;border-bottom:3px solid #c98f00;font:700 13px/1.4 var(--font-body);padding:9px 14px;padding-top:max(9px,env(safe-area-inset-top));text-align:center}
+.demo b{font-family:var(--font-heading);letter-spacing:.04em}
+.demo a{color:#3b2b00;text-decoration:underline}
+
+/* Header: logo | call | quick answer (top-right) */
+.topbar{background:var(--forest);color:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid #2a5846}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:0 12px}
+.logo{display:flex;flex-direction:column;font:800 14px/1.1 var(--font-heading);color:#fff;text-decoration:none;letter-spacing:-.2px;min-width:0}
+.logo small{font:700 10px/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-top:3px}
+.tb-actions{display:flex;gap:8px;align-items:center}
+.topcall{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:#1b1500;font:800 14px/1 var(--font-heading);text-decoration:none;min-height:46px;padding:0 13px;border-radius:10px;white-space:nowrap}
+.topcall svg{width:17px;height:17px}
+.askbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--forest);border:0;font:800 12px/1.1 var(--font-heading);min-height:46px;padding:0 11px;border-radius:10px;cursor:pointer;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative}
+.askbtn svg{width:20px;height:20px;flex:none;color:var(--green)}
+.askbtn:after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#e0463a;box-shadow:0 0 0 0 rgba(224,70,58,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(224,70,58,0)}100%{box-shadow:0 0 0 0 rgba(224,70,58,0)}}
+@media(min-width:760px){.topbar .wrap{padding:0 18px}.logo{font-size:18px}.askbtn{font-size:14px}.topcall{font-size:16px}}
+
+/* Chat panel (top-right, opens under the header) */
+.chat-panel{position:fixed;z-index:60;left:0;right:0;top:var(--hdr,112px);max-height:calc(100dvh - var(--hdr,112px) - 70px);overflow-y:auto;padding:8px 10px 10px;background:rgba(10,24,18,.55);backdrop-filter:blur(3px);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
+.chat-panel.open{transform:none;opacity:1;visibility:visible}
+.chat-panel .pc-card{margin:0 0 0 auto;max-width:430px;padding:12px 12px 10px;background:#17241d;border-color:#3b6d55}
+.chat-panel .pc-title{font-size:1.35rem;margin:6px 0 2px}
+.chat-panel .pc-sub{font-size:13px;margin:0 0 8px}
+.chat-panel .pc-log{max-height:min(34dvh,290px);min-height:96px;background:#0e1713}
+.chat-panel .pc-bot{background:#22332a}
+.chat-panel .pc-chips{margin:10px 0 2px}
+.chat-panel .pc-chip{border-color:var(--amber);color:#fff8e1;padding:8px 12px;min-height:40px;font-size:13.5px}
+.chat-panel .pc-chip:active,.chat-panel .pc-chip.pc-primary{background:var(--amber);color:#1b1500}
+.chat-panel .pc-user,.chat-panel .pc-iconbtn.pc-send{background:var(--amber);color:#1b1500}
+.chat-panel .pc-badge{color:var(--amber)}.chat-panel .pc-badge i{background:var(--amber)}
+.chat-panel .pc-msg a,.chat-panel .pc-note a,.pc-foot a{color:#ffd77a}
+.chat-panel .pc-input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,184,46,.35)}
+.chat-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:#2b3d33;color:#fff;font:700 18px/1 var(--font-heading);cursor:pointer}
+.chat-panel .pc-card{position:relative}
+
+/* placeholders */
+.ph{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(135deg,#1a2e25 0%,#2a4639 55%,#14231c 100%);border:2px dashed #6d8b7c;color:#d6ded8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.ph:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px);pointer-events:none}
+.ph b{position:relative;display:block;font:800 13px/1.3 var(--font-heading);letter-spacing:.06em;text-transform:uppercase;color:#fff;max-width:28ch}
+.ph span{position:relative;display:block;margin-top:8px;font:600 12px/1.4 var(--font-body);color:#a9bcb1;max-width:34ch}
+.ph .ico{position:relative;width:38px;height:38px;margin-bottom:10px;color:var(--amber)}
+.ph.has-img{border:0;padding:0;background:#000}.ph.has-img:before{display:none}
+.ph.has-img>*:not(.real){display:none}
+.ph .real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Hero */
+.hero{position:relative;background:var(--forest);color:#fff;display:flex;flex-direction:column}
+.hero .ph{position:absolute;inset:0;border-radius:0;border:0;border-bottom:2px dashed #6d8b7c;justify-content:flex-start;padding-top:20px;opacity:.9}
+.hero .ph.has-img{border-bottom:0}
+.hero .ph{flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:8px;padding:12px;text-align:left}.hero .ph .ico{width:22px;height:22px;margin:0}.hero .ph b{font-size:11px}.hero .ph span{display:none}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,32,25,.35) 0%,rgba(14,32,25,.72) 40%,rgba(14,32,25,.96) 100%);pointer-events:none}
+.hero-copy{position:relative;z-index:2;padding:78px 18px 28px;max-width:1040px;width:100%;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,184,46,.16);border:1px solid var(--amber);color:#ffe3a0;border-radius:999px;padding:7px 12px;font:800 11px/1 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.badge svg{width:15px;height:15px;color:var(--amber)}
+.hero h1{font-size:clamp(2rem,8.6vw,3.4rem);line-height:1.05;letter-spacing:-.8px;font-weight:800;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .sub{font-size:17px;line-height:1.45;color:var(--stone);margin:0 0 18px;max-width:34em}
+.hero .btns{max-width:420px}
+.trust{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 13px/1.3 var(--font-body);color:var(--stone)}
+.trust li:before{content:"\2713";color:var(--amber);font-weight:800;margin-right:6px}
+.fine{font:600 11.5px/1.45 var(--font-body);color:#b9c9bf;margin:14px 0 0;max-width:46em}
+
+/* video */
+.vid .ph.v{aspect-ratio:16/9;min-height:190px}
+.vid video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000}
+.play{position:relative;width:60px;height:60px;border-radius:50%;background:var(--amber);display:grid;place-items:center;margin-bottom:12px}.play svg{width:26px;height:26px;color:#1b1500;margin-left:3px}
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.strip .ph{aspect-ratio:4/3;padding:10px}.strip .ph b{font-size:11px}.strip .ph span{display:none}
+
+/* PAS */
+.pas{display:grid;gap:14px;margin-top:18px}
+.pas .card{background:#fff;border:1px solid var(--stone);border-radius:14px;padding:18px}
+.pas .card h3{font-size:16px;margin-bottom:6px;font-weight:800}.pas .card p{margin:0;color:var(--slate);font-size:15px}
+.pas .tag{font:800 11px/1 var(--font-heading);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px}
+.pas .t1{color:#b8860b}.pas .t2{color:#c62828}.pas .t3{color:var(--green)}
+.promise{margin-top:20px;background:var(--forest);color:#fff;border-radius:16px;padding:22px 20px;border-left:6px solid var(--amber)}
+.promise h3{font-size:1.2rem;line-height:1.2;margin-bottom:8px}.promise p{margin:0 0 12px;color:var(--stone);font-size:15px}
+.promise .fine{margin:10px 0 16px}
+
+/* Plans */
+.plans{display:grid;gap:12px;margin-top:8px}
+.plan{background:#fff;border:1px solid var(--stone);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plan h3{font-size:15px;font-weight:800}.plan small{display:block;color:var(--slate);font-size:13px;margin-top:2px}
+.plan strong{font:800 22px var(--font-heading);color:var(--forest);white-space:nowrap}
+.plan-note{font:600 12.5px/1.5 var(--font-body);color:var(--slate);margin:12px 0 0}
+
+/* services */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.svc a{display:block;background:#fff;border:1px solid var(--stone);border-radius:12px;padding:14px;text-decoration:none;font:800 15px/1.25 var(--font-heading)}
+.svc a small{display:block;font:600 12.5px/1.4 var(--font-body);color:var(--slate);margin-top:4px}
+
+/* steps */
+.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--forest2);border-radius:14px;padding:16px 16px 16px 62px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#1b1500;font:800 16px/34px var(--font-heading);text-align:center}
+.steps b{display:block;font:800 16px var(--font-heading);color:#fff;margin-bottom:2px}.steps span{color:var(--stone);font-size:15px}
+
+/* reviews */
+.rev{display:grid;gap:12px}
+.rcard{background:#fff;border:1px solid var(--stone);border-radius:14px;padding:16px}
+.stars{color:#f5b400;letter-spacing:2px;font-size:16px}.rcard p{margin:6px 0 10px;font-size:15px}.rcard small{color:var(--slate);font-weight:700}
+.sample{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:6px;padding:3px 8px;font:800 10px/1 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.sample-note{margin:14px 0 0;font:600 12px/1.4 var(--font-body);color:var(--slate);text-align:center}
+
+/* quote form */
+.qform{background:#fff;color:var(--ink);border-radius:16px;padding:20px 18px;display:grid;gap:12px;margin-top:16px}
+.qform label{font:800 13px var(--font-heading);display:block;margin-bottom:6px}
+.qform input,.qform select{width:100%;height:52px;border-radius:12px;border:1.5px solid #b9c1ba;padding:0 14px;font:400 16px var(--font-body);background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+.qform input:focus,.qform select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(245,184,46,.5)}
+.qerr{color:#c62828;font-weight:700;margin:0;min-height:1.2em;font-size:14px}.qnote{margin:0;color:var(--slate);font-size:13px;text-align:center}
+.qdone{background:#fff;color:var(--ink);border-radius:16px;padding:22px 18px;margin-top:16px;text-align:center}.qdone h3{margin-bottom:6px}
+.qdone .btn-call{margin-top:10px}
+.hp{position:absolute;left:-9999px}
+.demo-note{font:600 12px/1.4 var(--font-body);color:#5b4500;background:#fff3cd;border-radius:8px;padding:8px 10px;margin:12px 0 0}
+
+footer{background:#0b1c15;color:#a9bcb1;padding:28px 0 40px;font-size:14px}
+footer a{color:#ffd77a}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--forest);border-top:1px solid #2a5846;padding:10px 12px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+.sticky .btn{min-height:52px}
+
+@media(min-width:760px){
+  .btns{flex-direction:row}.hero-copy{padding:110px 32px 44px}
+  .pas{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:repeat(2,1fr)}.rev{grid-template-columns:repeat(3,1fr)}
+  .svc{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:1fr 1fr}.sticky{display:none}body{padding-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){.askbtn:after,.pc-badge i,.pc-typing b{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- DEMO BANNER: required so this mockup can never be mistaken for the real company -->
+<div class="demo" role="note" id="demo-banner"><b>DEMO</b> &mdash; built by <b>PerformCore</b> for <b>Personalized Pest Control</b> as a sales sample. <b>Not affiliated with or official</b> to the company. Real site: <a href="https://personalizedpestcontrolnaples.com" rel="noopener">personalizedpestcontrolnaples.com</a></div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top">Personalized Pest Control<small>Demo mockup &middot; Naples, FL</small></a>
+    <div class="tb-actions">
+      <a class="topcall" href="tel:+12394558444" aria-label="Call (239) 455-8444"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call</a>
+      <button class="askbtn" id="askbtn" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span>Need a quick<br>answer?</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- "Need a quick answer?" chat: top-right, opens under the header -->
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Need a quick answer?">
+  <div class="pc-card" id="pc-card">
+    <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+    <span class="pc-badge"><i></i>Demo quick-answer helper</span>
+    <h2 class="pc-title" id="pc-title">Need a quick answer?</h2>
+    <p class="pc-sub">Ask about plans, prices, the guarantee, rodents, termites or where they work. No email needed.</p>
+    <div class="pc-log" id="pc-log" role="log" aria-live="polite" aria-label="Chat helper"></div>
+    <div class="pc-chips" id="pc-chips"></div>
+    <form class="pc-form" id="pc-form" autocomplete="off">
+      <button type="button" class="pc-iconbtn" id="pc-mic" hidden aria-label="Ask by voice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <input class="pc-input" id="pc-input" type="text" enterkeyhint="send" autocomplete="off" autocorrect="on" autocapitalize="sentences" maxlength="300" placeholder="Ask anything…" aria-label="Your question">
+      <button type="button" class="pc-iconbtn" id="pc-spk" hidden aria-label="Read answers out loud" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+      <button type="submit" class="pc-iconbtn pc-send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <div class="pc-foot"><span>DEMO: answers come only from personalizedpestcontrolnaples.com. Nothing is sent to anyone.</span><a href="leads.html">Demo leads (<span id="pc-lead-count">0</span>)</a></div>
+  </div>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+  <div class="ph" data-slot="hero" data-alt="Personalized Pest Control technician">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+    <b>Photo slot: hero background</b>
+    <span>Their technician or truck, 1600 px wide or more</span>
+  </div>
+  <div class="hero-copy">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Re-treatment guaranteed*</span>
+    <h1 id="h1">Pests gone in Naples &mdash; <em>guaranteed, or we re-treat free.*</em></h1>
+    <p class="sub">Family-owned since 1991. Get a free inspection and $25 off your first service.*</p>
+    <div class="btns">
+      <a class="btn btn-call" href="tel:+12394558444"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 455-8444</a>
+      <a class="btn btn-ghost" href="#quote">Free inspection quote</a>
+    </div>
+    <ul class="trust"><li>Family owned</li><li>Naples, Marco Island, Bonita Springs</li><li>Plans from $75</li></ul>
+    <p class="fine">*From their site: ongoing service plans include guaranteed re-treatment at no additional cost for pest issues listed in the Customer Service Agreement. $25 off initial service for new service with a signed annual agreement (excludes termite; other restrictions apply). Headline wording is a PerformCore suggestion, not the company's own.</p>
+  </div>
+</section>
+
+<!-- PROBLEM / AGITATE / ACTION -->
+<section class="sec" aria-labelledby="pasH">
+  <div class="wrap">
+    <p class="eyebrow">Sound familiar?</p>
+    <h2 class="big" id="pasH">Bugs and rodents don't take a season off in Southwest Florida.</h2>
+    <div class="pas">
+      <div class="card"><span class="tag t1">The problem</span><h3>Ants in the kitchen. Roaches in the garage. Webs on the lanai.</h3><p>Cockroaches live here year-round, and ants are the number one household nuisance pest.</p></div>
+      <div class="card"><span class="tag t2">Waiting makes it worse</span><h3>One sighting usually means more you can't see.</h3><p>Rodents can chew roof lines and wiring, and termites live inside walls where you can't spot them until there's damage.</p></div>
+      <div class="card"><span class="tag t3">The fix</span><h3>One call, one free inspection.</h3><p>A technician looks at your home, builds a plan, and re-treats at no extra charge if covered pests come back.</p></div>
+    </div>
+    <div class="promise">
+      <h3>Our promise: pests come back, we re-treat. Free.*</h3>
+      <p>On ongoing plans, covered pest issues get a guaranteed re-treatment at no additional cost. Family-owned since 1991.</p>
+      <p class="fine">*Per their site. Covered pests are listed in the Customer Service Agreement. One-time treatments don't carry a guarantee against future infestations. Termite, bed bug and wildlife work are separate programs.</p>
+      <div class="btns" style="max-width:420px">
+        <a class="btn btn-call" href="tel:+12394558444">Call (239) 455-8444</a>
+        <a class="btn btn-ghost" href="#quote">Get my free inspection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS (their real published prices) -->
+<section class="sec" style="padding-top:0" id="plans" aria-labelledby="plH">
+  <div class="wrap">
+    <p class="eyebrow">Real prices, up front</p>
+    <h2 class="big" id="plH">Plans &amp; prices</h2>
+    <p class="lead">Published on their site and shown up front here, so visitors don't have to hunt for them.</p>
+    <div class="plans">
+      <div class="plan"><div><h3>Bi-monthly service</h3><small>Ongoing control, inside or outside</small></div><strong>$75-110</strong></div>
+      <div class="plan"><div><h3>Monthly service</h3><small>For issues needing more frequent visits</small></div><strong>$75-110</strong></div>
+      <div class="plan"><div><h3>Quarterly service</h3><small>Focused on keeping pests out</small></div><strong>$110-150</strong></div>
+      <div class="plan"><div><h3>One-time treatment</h3><small>Temporary control, no guarantee against future infestations</small></div><strong>$175-300</strong></div>
+    </div>
+    <p class="plan-note">Estimates for homes under 3,000 sq ft; actual cost varies by home size, pest type and severity. Add-ons may cost extra (pool cage/lanai dewebbing or fogging, mosquito fogging). Termite, bed bug and wildlife services are separate programs. Source: personalizedpestcontrolnaples.com.</p>
+  </div>
+</section>
+
+<!-- VIDEO + PHOTOS -->
+<section class="sec dark vid" id="video" aria-labelledby="vh">
+  <div class="wrap">
+    <p class="eyebrow">Watch (45 seconds)</p>
+    <h2 class="big" id="vh">Meet the family behind the service.</h2>
+    <p class="lead">A short phone video of the owner or a technician: "Pests in your home? Here's exactly what we do, and we re-treat free if they come back."</p>
+    <div class="ph v" data-slot="video">
+      <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+      <b>Video slot: 45-second intro</b>
+      <span>16:9 .mp4 under 50 MB. Ends with "tap to call".</span>
+    </div>
+    <div class="strip">
+      <div class="ph" data-slot="work1" data-alt="Technician treating a home exterior"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Photo slot: technician at work</b><span>4:3, 1200 px wide or more</span></div>
+      <div class="ph" data-slot="work2" data-alt="Technician at a pool cage"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Photo slot: pool cage / lanai</b><span>4:3, 1200 px wide or more</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services" aria-labelledby="svH">
+  <div class="wrap">
+    <p class="eyebrow">What they treat</p>
+    <h2 class="big" id="svH">Services</h2>
+    <div class="svc">
+      <a href="#quote" data-pest="Home pest control (ants, roaches, spiders)">Residential pest control<small>Ants, roaches, spiders, palmetto bugs, silverfish</small></a>
+      <a href="#quote" data-pest="Rodents (rats, mice)">Rodent control<small>Assess, trap, seal entry points, bait boxes</small></a>
+      <a href="#quote" data-pest="Termites">Termite control<small>Prevention, elimination and monitoring</small></a>
+      <a href="#quote" data-pest="Mosquitoes">Mosquito control<small>Monthly treatments recommended</small></a>
+      <a href="#quote" data-pest="Bed bugs">Bed bug treatment<small>Inspection, then a treatment plan</small></a>
+      <a href="#quote" data-pest="Lawn and shrub pests">Lawn &amp; shrub<small>Season-long treatments</small></a>
+      <a href="#quote" data-pest="Fleas and ticks">Fleas &amp; ticks<small>Pets and premises</small></a>
+      <a href="#quote" data-pest="Bees, wasps or birds">Bees, wasps &amp; birds<small>Listed on their site</small></a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec dark" aria-labelledby="hwH">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="big" id="hwH">Four simple steps.</h2>
+    <ol class="steps">
+      <li><b>Call or tap for a free inspection</b><span>A technician looks at your home and property.</span></li>
+      <li><b>Get your plan</b><span>Bi-monthly, monthly or quarterly, set after a professional evaluation of your property.</span></li>
+      <li><b>Treatment</b><span>Exterior barrier, entry points, pool equipment and pool cage or lanai; interior on request.</span></li>
+      <li><b>Covered pests return? We re-treat.</b><span>Guaranteed re-treatment at no additional cost for pests in your service agreement.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- REVIEWS (SAMPLE) -->
+<section class="sec" aria-labelledby="rvH">
+  <div class="wrap">
+    <p class="eyebrow">Reviews</p>
+    <h2 class="big" id="rvH">What neighbors say.</h2>
+    <div class="rev">
+      <!-- SAMPLE ONLY: replace with the company's real Google reviews (with permission). Not real customers. -->
+      <div class="rcard"><span class="sample">Sample review</span><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample text: on time, friendly, and the ants are gone."</p><small>Sample customer, Naples</small></div>
+      <div class="rcard"><span class="sample">Sample review</span><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample text: they explained exactly what they were treating and why."</p><small>Sample customer, Marco Island</small></div>
+      <div class="rcard"><span class="sample">Sample review</span><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample text: easy to reach, and they came back when a pest returned."</p><small>Sample customer, Bonita Springs</small></div>
+    </div>
+    <p class="sample-note">SAMPLE placeholders, not real reviews. Replace with the company's real Google reviews before any public use.</p>
+  </div>
+</section>
+
+<!-- QUOTE FORM (secondary CTA) -->
+<section class="sec dark" id="quote" aria-labelledby="qH">
+  <div class="wrap">
+    <p class="eyebrow">Free inspection</p>
+    <h2 class="big" id="qH">Get your free inspection quote.</h2>
+    <p class="lead">A few taps and you're done. Or just call (239) 455-8444.</p>
+    <form class="qform" id="qform" novalidate>
+      <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" id="q-web" tabindex="-1" autocomplete="off"></label></div>
+      <div><label for="q-svc">What are you dealing with?</label>
+        <select id="q-svc"><option value="">Choose one</option><option>Home pest control (ants, roaches, spiders)</option><option>Rodents (rats, mice)</option><option>Termites</option><option>Mosquitoes</option><option>Bed bugs</option><option>Lawn and shrub pests</option><option>Fleas and ticks</option><option>Bees, wasps or birds</option><option>Not sure</option></select></div>
+      <div><label for="q-name">Your name</label><input id="q-name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="Name"></div>
+      <div><label for="q-phone">Best phone number</label><input id="q-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(239) 555-0123"></div>
+      <p class="qerr" id="q-err" role="alert"></p>
+      <button class="btn btn-call" type="submit" id="q-btn">Get my free inspection quote</button>
+      <p class="qnote">No email needed.</p>
+    </form>
+    <div class="qdone" id="qdone" hidden tabindex="-1">
+      <h3>Got it, thank you!</h3>
+      <p>Demo only: saved to the demo list in this browser. Nothing was sent to anyone.</p>
+      <a class="btn btn-call" href="tel:+12394558444">Need them sooner? Call (239) 455-8444</a>
+    </div>
+    <p class="demo-note">DEMO: this form only saves to a demo list in your own browser. It does not email, text or contact Personalized Pest Control or anyone.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong style="color:#fff;font-family:var(--font-heading)">DEMO MOCKUP &mdash; not the real Personalized Pest Control website</strong><br>
+    Built by PerformCore (Naples, FL) as a free sales sample for Personalized Pest Control. Not affiliated with, endorsed by, or published by the company.<br>
+    All services, prices and phone number are taken from their public site, <a href="https://personalizedpestcontrolnaples.com" rel="noopener">personalizedpestcontrolnaples.com</a>. Photos, video and reviews here are placeholders.<br>
+    Their phone: <a href="tel:+12394558444">(239) 455-8444</a>
+  </div>
+</footer>
+
+<nav class="sticky" aria-label="Call or get a free inspection">
+  <a class="btn btn-call" href="tel:+12394558444"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Tap to call</a>
+  <a class="btn btn-ghost" href="#quote">Free quote</a>
+</nav>
+
+<script src="bot.js"></script>
+<script src="concierge.js"></script>
+<script>
+(function () {
+  // header height -> chat panel offset
+  var hdr = document.getElementById("topbar"), banner = document.getElementById("demo-banner");
+  function setHdr() { var b = hdr.getBoundingClientRect(); document.documentElement.style.setProperty("--hdr", Math.round(b.bottom) + "px"); }
+  var panel = document.getElementById("chat-panel"), ask = document.getElementById("askbtn");
+  function open(v) {
+    if (v) setHdr();
+    panel.classList.toggle("open", v); ask.setAttribute("aria-expanded", v ? "true" : "false");
+    if (v) { var l = document.getElementById("pc-log"); l.scrollTop = 0; }
+  }
+  ask.addEventListener("click", function () { open(!panel.classList.contains("open")); });
+  document.getElementById("chat-close").addEventListener("click", function () { open(false); });
+  panel.addEventListener("click", function (e) { if (e.target === panel) open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+  window.addEventListener("resize", setHdr); setHdr();
+  window.PC_OPEN_CHAT = function () { open(true); };
+  if (/[?&]chat=1\b/.test(location.search)) setTimeout(function () { open(true); }, 300);
+
+  // photo/video slots
+  var P = window.PC_PHOTOS || {};
+  document.querySelectorAll("[data-slot]").forEach(function (slot) {
+    var key = slot.getAttribute("data-slot"), src = P[key]; if (!src) return;
+    var el;
+    if (key === "video") { el = document.createElement("video"); el.controls = true; el.setAttribute("playsinline", ""); el.preload = "metadata"; el.src = src; }
+    else { el = document.createElement("img"); el.src = src; el.alt = slot.getAttribute("data-alt") || ""; el.loading = key === "hero" ? "eager" : "lazy"; }
+    el.className = "real"; slot.appendChild(el); slot.classList.add("has-img");
+  });
+  document.querySelectorAll("[data-pest]").forEach(function (a) {
+    a.addEventListener("click", function () { var s = document.getElementById("q-svc"), v = a.getAttribute("data-pest"); for (var i = 0; i < s.options.length; i++) if (s.options[i].text === v) s.selectedIndex = i; });
+  });
+
+  // quote form -> demo store only
+  var f = document.getElementById("qform"), err = document.getElementById("q-err"), done = document.getElementById("qdone");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); err.textContent = "";
+    var name = document.getElementById("q-name").value.trim(), phone = document.getElementById("q-phone").value.trim();
+    var digits = phone.replace(/\D/g, ""); if (digits.length === 11 && digits[0] === "1") digits = digits.slice(1);
+    if (!name) { err.textContent = "Please add your name."; document.getElementById("q-name").focus(); return; }
+    if (digits.length !== 10) { err.textContent = "Please add a 10-digit phone number."; document.getElementById("q-phone").focus(); return; }
+    var btn = document.getElementById("q-btn"); btn.disabled = true; btn.textContent = "Saving…";
+    var pretty = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
+    fetch("api/quote-demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: name, phone: pretty, service: document.getElementById("q-svc").value || "Not specified", details: "Landing page quote form (demo)", website: document.getElementById("q-web").value }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.ok) throw 0; f.hidden = true; done.hidden = false; done.focus(); })
+      .catch(function () { err.textContent = "Couldn't save that just now. Please call (239) 455-8444."; btn.disabled = false; btn.textContent = "Get my free inspection quote"; });
+  });
+})();
+</script>
+</body>
+</html>
