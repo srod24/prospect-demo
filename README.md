@@ -7,7 +7,7 @@ Private, demo-only mockups PerformCore builds to show a local business what a co
 - Live: https://srod24.github.io/prospect-demo/personalized-pest-control/
 - Real business site (source of every fact): https://personalizedpestcontrolnaples.com , phone (239) 455-8444
 - Source: `public/personalized-pest-control/` (index.html, bot.js = rule-based KB, concierge.js/css = chat UI, demo-api.js = browser-only lead store)
-- Research copies of their pages (read 2026-12-05): `source/`
+- Local-only research copies of their pages (not committed): `source/`
 - Tests: `node test/bot.test.js`. Screenshots: `python3 test/shot.py <url> screenshots-keep/`
 - Publish: `tools/publish_pages.sh` (pushes `public/` to the gh-pages branch)
 
