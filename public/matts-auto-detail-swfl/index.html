@@ -4,190 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="theme-color" content="#111a2b">
+<meta name="theme-color" content="#14242D">
 <title>DEMO: sales mockup for Matt's Auto Detail SWFL (not official)</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;600;700;800&display=swap">
+<link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+<link rel="preload" as="image" href="https://static.wixstatic.com/media/ec08e6_0790c7e388b54210952716cc9f395281~mv2.jpg/v1/fill/w_700,h_800,al_c,q_65/hero.jpg">
 <link rel="stylesheet" href="concierge.css">
 <script src="demo-api.js"></script>
-
-<!-- PHOTO & VIDEO SLOTS: put the file in photos/, put its path between the quotes, leave "" to keep the placeholder. -->
-<script>
-window.PC_PHOTOS = {
-  hero:  "",   // a finished car in their bay, or an install in progress  e.g. "photos/hero.jpg"
-  video: "",   // 45-second owner/installer video (.mp4)                  e.g. "photos/intro-45s.mp4"
-  work1: "",   // PPF or ceramic coating install                          e.g. "photos/work-1.jpg"
-  work2: ""    // finished vehicle                                        e.g. "photos/work-2.jpg"
-};
-</script>
-
+<!-- VIDEO SLOT: put the file in photos/ and its path here; leave "" for the placeholder. Photos below are hotlinked from their own site for this sample. -->
+<script>window.PC_PHOTOS = { video: "" };</script>
 <style>
-:root{--forest:#111a2b;--forest2:#1a2a44;--ink:#0f1824;--mist:#f3f6fa;--stone:#d5dce6;--slate:#55627a;--amber:#f5b82e;--amber-deep:#9a6a00;--green:#2e8b57;--font-heading:Montserrat,"Helvetica Neue",Arial,sans-serif;--font-body:Manrope,"Helvetica Neue",Arial,sans-serif}
+:root{--navy:#14242D;--navy2:#1c3340;--navy3:#0c171d;--copper:#AE633F;--copper-hi:#E39468;--cream:#F1EFE9;--paper:#fff;--mute:#5b6b73;--line:#d9d4c8;--font-heading:Syne,"Helvetica Neue",Arial,sans-serif;--font-body:Inter,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:120px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--mist);color:var(--ink);font:400 16px/1.55 var(--font-body);overflow-x:hidden;padding-bottom:84px}
-img,video{max-width:100%;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:var(--font-heading);margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--navy);font:400 16px/1.5 var(--font-body);overflow-x:hidden;padding-bottom:78px}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:var(--font-heading);margin:0;text-transform:uppercase}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
-.sec{padding:42px 0}.sec.dark{background:var(--forest);color:#fff}
-.eyebrow{font:800 12px/1 var(--font-heading);letter-spacing:.1em;text-transform:uppercase;color:var(--amber-deep);margin:0 0 10px}
-.dark .eyebrow{color:var(--amber)}
-h2.big{font-size:clamp(1.65rem,6.4vw,2.4rem);line-height:1.1;letter-spacing:-.5px;font-weight:800;margin-bottom:12px}
-.lead{font-size:17px;color:var(--slate);margin:0 0 18px}.dark .lead{color:var(--stone)}
+.sec{padding:36px 0}.dark{background:var(--navy);color:#fff}
+.eyebrow{font:700 11px/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:0 0 8px}.dark .eyebrow{color:var(--copper-hi)}
+h2.big{font-size:clamp(1.6rem,6.6vw,2.4rem);line-height:1.02;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.lead{font-size:16px;color:var(--mute);margin:0 0 16px}.dark .lead{color:#c9d3d8}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 22px;border-radius:12px;border:2px solid transparent;font:800 16px/1 var(--font-heading);text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:center}
-.btn svg{width:20px;height:20px;flex:none}
-.btn-call{background:var(--amber);color:#1b1500}
-.btn-call:active{background:#ffd066}
-.btn-ghost{background:transparent;color:#fff;border-color:#fff}
-.btn-ghost.on-light{color:var(--ink);border-color:var(--ink)}
-.btns{display:flex;flex-direction:column;gap:12px}
+/* buttons: square-ish, heavy, copper = the one primary action */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 20px;border-radius:10px;border:2px solid transparent;font:800 15px/1.1 var(--font-heading);letter-spacing:0;text-transform:uppercase;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:center}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-main{background:var(--copper);color:#fff;box-shadow:0 6px 0 #7d4429}
+.btn-main:active{transform:translateY(3px);box-shadow:0 3px 0 #7d4429}
+.btn-alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);min-height:48px;font-size:14px}
+.light .btn-alt,.btn-alt.on-light{color:var(--navy);border-color:var(--navy)}
+.cta{display:grid;gap:10px;margin-top:16px;max-width:440px}
+.proof{margin:12px 0 0;font:600 13px/1.35 var(--font-body);color:#d8e0e4}.proof em{font-style:normal;opacity:.8}
+.light .proof{color:var(--navy)}
+.stars{color:var(--copper-hi);letter-spacing:2px}.light .stars{color:var(--copper)}
 
-/* DEMO banner: always visible, never hidden */
-.demo{background:#ffe08a;color:#3b2b00;border-bottom:3px solid #c98f00;font:700 13px/1.4 var(--font-body);padding:9px 14px;padding-top:max(9px,env(safe-area-inset-top));text-align:center}
-.demo b{font-family:var(--font-heading);letter-spacing:.04em}
-.demo a{color:#3b2b00;text-decoration:underline}
+/* DEMO banner */
+.demo{background:var(--cream);color:var(--navy);border-bottom:3px solid var(--copper);font:600 12px/1.35 var(--font-body);padding:7px 12px;padding-top:max(7px,env(safe-area-inset-top));text-align:center}
+.demo b{font-weight:800}.demo b:first-child{color:var(--copper);letter-spacing:.08em}.demo a{text-decoration:underline}
 
-/* Header: logo | call | quick answer (top-right) */
-.topbar{background:var(--forest);color:#fff;position:sticky;top:0;z-index:50;border-bottom:1px solid #2b3f60}
-.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px;padding:0 12px}
-.logo{display:flex;flex-direction:column;font:800 14px/1.1 var(--font-heading);color:#fff;text-decoration:none;letter-spacing:-.2px;min-width:0}
-.logo small{font:700 10px/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-top:3px}
-.tb-actions{display:flex;gap:8px;align-items:center}
-.topcall{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:#1b1500;font:800 14px/1 var(--font-heading);text-decoration:none;min-height:46px;padding:0 13px;border-radius:10px;white-space:nowrap}
-.topcall svg{width:17px;height:17px}
-.askbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--forest);border:0;font:800 12px/1.1 var(--font-heading);min-height:46px;padding:0 11px;border-radius:10px;cursor:pointer;text-align:left;touch-action:manipulation;-webkit-tap-highlight-color:transparent;position:relative}
-.askbtn svg{width:20px;height:20px;flex:none;color:var(--green)}
-.askbtn:after{content:"";position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#e0463a;box-shadow:0 0 0 0 rgba(224,70,58,.7);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 9px rgba(224,70,58,0)}100%{box-shadow:0 0 0 0 rgba(224,70,58,0)}}
-@media(min-width:760px){.topbar .wrap{padding:0 18px}.logo{font-size:18px}.askbtn{font-size:14px}.topcall{font-size:16px}}
+/* header */
+.topbar{background:var(--navy);position:sticky;top:0;z-index:50;border-bottom:1px solid #26414f}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:60px;padding:0 12px}
+.logo{text-decoration:none;color:#fff;line-height:1;min-width:0}
+.logo b{display:block;font:800 22px/1 var(--font-heading);letter-spacing:-.01em;text-transform:uppercase}
+.logo small{display:block;font:700 8.5px/1.2 var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--copper-hi);margin-top:3px}
+.tb{display:flex;gap:8px;align-items:center}
+.askbtn{display:inline-flex;align-items:center;gap:7px;background:var(--copper);color:#fff;border:0;font:800 12.5px/1.05 var(--font-body);min-height:44px;padding:0 13px 0 11px;border-radius:999px;cursor:pointer;text-align:left;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.askbtn svg{width:20px;height:20px;flex:none}
+.askbtn:after{content:"";position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#5be28b;border:2px solid var(--navy);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(91,226,139,0)}100%{box-shadow:0 0 0 0 rgba(91,226,139,0)}}
+.topcall{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);text-decoration:none}.topcall svg{width:20px;height:20px}
+@media(min-width:760px){.askbtn{font-size:14px}.topbar .wrap{padding:0 18px}}
 
-/* Chat panel (top-right, opens under the header) */
-.chat-panel{position:fixed;z-index:60;left:0;right:0;top:var(--hdr,112px);max-height:calc(100dvh - var(--hdr,112px) - 70px);overflow-y:auto;padding:8px 10px 10px;background:rgba(8,14,26,.55);backdrop-filter:blur(3px);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
+/* chat panel under header */
+.chat-panel{position:fixed;z-index:60;left:0;right:0;top:var(--hdr,112px);max-height:calc(100dvh - var(--hdr,112px) - 70px);overflow-y:auto;padding:8px 10px 10px;background:rgba(6,14,18,.62);backdrop-filter:blur(3px);transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s}
 .chat-panel.open{transform:none;opacity:1;visibility:visible}
-.chat-panel .pc-card{margin:0 0 0 auto;max-width:430px;padding:12px 12px 10px;background:#141f33;border-color:#3d5a8a}
-.chat-panel .pc-title{font-size:1.35rem;margin:6px 0 2px}
-.chat-panel .pc-sub{font-size:13px;margin:0 0 8px}
-.chat-panel .pc-log{max-height:min(34dvh,290px);min-height:96px;background:#0b1322}
-.chat-panel .pc-bot{background:#1d2c47}
-.chat-panel .pc-chips{margin:10px 0 2px}
-.chat-panel .pc-chip{border-color:var(--amber);color:#fff8e1;padding:8px 12px;min-height:40px;font-size:13.5px}
-.chat-panel .pc-chip:active,.chat-panel .pc-chip.pc-primary{background:var(--amber);color:#1b1500}
-.chat-panel .pc-user,.chat-panel .pc-iconbtn.pc-send{background:var(--amber);color:#1b1500}
-.chat-panel .pc-badge{color:var(--amber)}.chat-panel .pc-badge i{background:var(--amber)}
-.chat-panel .pc-msg a,.chat-panel .pc-note a,.pc-foot a{color:#ffd77a}
-.chat-panel .pc-input:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(245,184,46,.35)}
-.chat-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:#2a3c5c;color:#fff;font:700 18px/1 var(--font-heading);cursor:pointer}
-.chat-panel .pc-card{position:relative}
+.chat-panel .pc-card{margin:0 0 0 auto;max-width:430px;position:relative}
+.chat-close{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#254050;color:#fff;font:700 18px/1 var(--font-body);cursor:pointer}
 
-/* placeholders */
-.ph{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(135deg,#16233a 0%,#243a5c 55%,#101b2e 100%);border:2px dashed #7186a6;color:#d5dce6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
-.ph:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px);pointer-events:none}
-.ph b{position:relative;display:block;font:800 13px/1.3 var(--font-heading);letter-spacing:.06em;text-transform:uppercase;color:#fff;max-width:28ch}
-.ph span{position:relative;display:block;margin-top:8px;font:600 12px/1.4 var(--font-body);color:#a9b8d0;max-width:34ch}
-.ph .ico{position:relative;width:38px;height:38px;margin-bottom:10px;color:var(--amber)}
-.ph.has-img{border:0;padding:0;background:#000}.ph.has-img:before{display:none}
-.ph.has-img>*:not(.real){display:none}
+/* placeholders / photos */
+.ph{position:relative;overflow:hidden;border-radius:12px;background:var(--navy2);border:2px dashed #5b7a8a;color:#d8e0e4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px}
+.ph b{display:block;font:800 12px/1.3 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.ph span{display:block;margin-top:6px;font:500 12px/1.4 var(--font-body);color:#9fb0b8}
+.ph .ico{width:34px;height:34px;margin-bottom:8px;color:var(--copper-hi)}
+.ph.has-img{border:0;padding:0;background:#000}.ph.has-img>*:not(.real){display:none}
 .ph .real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{width:56px;height:56px;border-radius:50%;background:var(--copper);display:grid;place-items:center;margin-bottom:10px}.play svg{width:24px;height:24px;color:#fff;margin-left:3px}
 
-/* Hero */
-.hero{position:relative;background:var(--forest);color:#fff;display:flex;flex-direction:column}
-.hero .ph{position:absolute;inset:0;border-radius:0;border:0;border-bottom:2px dashed #7186a6;justify-content:flex-start;padding-top:20px;opacity:.9}
-.hero .ph.has-img{border-bottom:0}
-.hero .ph{flex-direction:row;justify-content:flex-start;align-items:flex-start;gap:8px;padding:12px;text-align:left}.hero .ph .ico{width:22px;height:22px;margin:0}.hero .ph b{font-size:11px}.hero .ph span{display:none}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,24,40,.35) 0%,rgba(15,24,40,.72) 40%,rgba(15,24,40,.96) 100%);pointer-events:none}
-.hero-copy{position:relative;z-index:2;padding:78px 18px 28px;max-width:1040px;width:100%;margin:0 auto}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,184,46,.16);border:1px solid var(--amber);color:#ffe3a0;border-radius:999px;padding:7px 12px;font:800 11px/1 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
-.badge svg{width:15px;height:15px;color:var(--amber)}
-.hero h1{font-size:clamp(2rem,8.6vw,3.4rem);line-height:1.05;letter-spacing:-.8px;font-weight:800;margin-bottom:12px}
-.hero h1 em{font-style:normal;color:var(--amber)}
-.hero .sub{font-size:17px;line-height:1.45;color:var(--stone);margin:0 0 18px;max-width:34em}
-.hero .btns{max-width:420px}
-.trust{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font:700 13px/1.3 var(--font-body);color:var(--stone)}
-.trust li:before{content:"\2713";color:var(--amber);font-weight:800;margin-right:6px}
-.fine{font:600 11.5px/1.45 var(--font-body);color:#b9c6dc;margin:14px 0 0;max-width:46em}
+/* hero: full-bleed photo, diagonal bottom edge */
+.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:16px 0 46px;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),0 100%)}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;opacity:.5}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,36,45,.55) 0%,rgba(20,36,45,.85) 55%,var(--navy) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:7px;background:var(--copper);color:#fff;border-radius:6px;padding:6px 10px;font:800 11px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.badge svg{width:14px;height:14px}
+.hero h1{font-size:clamp(1.9rem,8.8vw,3.6rem);line-height:1;font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--copper-hi);display:block}
+.hero .sub{font-size:15px;line-height:1.4;color:#d8e0e4;margin:12px 0 0;max-width:30em}
+.hero .fine{margin:14px 0 0}
+.fine{font:500 11.5px/1.45 var(--font-body);color:#a9b9c1;max-width:46em}.light .fine{color:var(--mute)}
+@media(min-width:760px){.hero{padding:44px 0 80px}.hero .cta{grid-template-columns:1.3fr 1fr}.hero .cta{max-width:640px}.hero-img{opacity:.5}}
 
-/* video */
-.vid .ph.v{aspect-ratio:16/9;min-height:190px}
-.vid video{width:100%;aspect-ratio:16/9;border-radius:14px;background:#000}
-.play{position:relative;width:60px;height:60px;border-radius:50%;background:var(--amber);display:grid;place-items:center;margin-bottom:12px}.play svg{width:26px;height:26px;color:#1b1500;margin-left:3px}
-.strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-.strip .ph{aspect-ratio:4/3;padding:10px}.strip .ph b{font-size:11px}.strip .ph span{display:none}
+/* price menu: cards each end in a CTA */
+.menu{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}.menu>*{min-width:0}
+.item{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--copper);border-radius:4px 22px 4px 22px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.item .row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.item h3{font-size:1.02rem;font-weight:800;line-height:1.05;min-width:0}
+.item .from{text-align:right;line-height:1}.item .from small{display:block;font:700 10px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.item .from{flex:none}.item .from strong{font:800 1.6rem/1 var(--font-heading);color:var(--copper)}
+.item ul{margin:12px 0 14px;padding:0;list-style:none;font-size:14.5px}
+.item li{padding:3px 0 3px 22px;position:relative}.item li:before{content:"";position:absolute;left:2px;top:9px;width:10px;height:6px;border-left:2.5px solid var(--copper);border-bottom:2.5px solid var(--copper);transform:rotate(-45deg)}
+.item .btn{margin-top:auto;min-height:50px;font-size:13px;padding:0 10px}
+.item .btn-main{box-shadow:0 4px 0 #7d4429}
+.item .tel{display:block;text-align:center;margin-top:8px;font:700 13px var(--font-body);color:var(--mute)}
+.sizes{width:100%;border-collapse:collapse;margin:12px 0 14px;font-size:13.5px}
+.sizes th,.sizes td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line)}
+.sizes th:first-child,.sizes td:first-child{text-align:left}
+.sizes th{font:700 10.5px/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sizes td strong{font-family:var(--font-heading)}
+.item.wide{grid-column:1/-1}
+.note{font:500 12px/1.5 var(--font-body);color:var(--mute);margin:14px 0 0}
+.quoteonly{background:var(--navy);color:#fff;border-radius:4px 22px 4px 22px;padding:16px 18px}.quoteonly h3{font-size:1.05rem}.quoteonly p{margin:6px 0 12px;font-size:14px;color:#c9d3d8}.quoteonly .btn{min-height:48px;font-size:14px}
+@media(min-width:760px){.menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* PAS */
-.pas{display:grid;gap:14px;margin-top:18px}
-.pas .card{background:#fff;border:1px solid var(--stone);border-radius:14px;padding:18px}
-.pas .card h3{font-size:16px;margin-bottom:6px;font-weight:800}.pas .card p{margin:0;color:var(--slate);font-size:15px}
-.pas .tag{font:800 11px/1 var(--font-heading);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:8px}
-.pas .t1{color:#b8860b}.pas .t2{color:#c62828}.pas .t3{color:var(--green)}
-.promise{margin-top:20px;background:var(--forest);color:#fff;border-radius:16px;padding:22px 20px;border-left:6px solid var(--amber)}
-.promise h3{font-size:1.2rem;line-height:1.2;margin-bottom:8px}.promise p{margin:0 0 12px;color:var(--stone);font-size:15px}
-.promise .fine{margin:10px 0 16px}
+/* guarantee band */
+.band{background:var(--copper);color:#fff;padding:32px 0;clip-path:polygon(0 18px,100% 0,100% 100%,0 100%);margin-top:-6px}
+.band h2{font-size:clamp(1.6rem,7vw,2.6rem);line-height:1;font-weight:800}
+.band p{margin:10px 0 0;font-size:15.5px;max-width:34em}
+.band .fine{color:#ffe7da}
+.band .btn-main{background:var(--navy);box-shadow:0 6px 0 #0a1217}
+.band .btn-alt{border-color:#fff}
 
-/* Plans */
-.plans{display:grid;gap:12px;margin-top:8px}
-.plan{background:#fff;border:1px solid var(--stone);border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.plan h3{font-size:15px;font-weight:800}.plan small{display:block;color:var(--slate);font-size:13px;margin-top:2px}
-.plan strong{font:800 22px var(--font-heading);color:var(--forest);white-space:nowrap}
-.plan-note{font:600 12.5px/1.5 var(--font-body);color:var(--slate);margin:12px 0 0}
+/* compare table */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cmp th,.cmp td{padding:10px 6px;text-align:center;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp thead th{background:var(--navy);color:#fff;font:800 12px/1.1 var(--font-heading);text-transform:uppercase}
+.cmp th:first-child,.cmp td:first-child{text-align:left;padding-left:12px;font-weight:600}
+.cmp tbody tr:last-child td{border-bottom:0}
+.y{color:var(--copper);font-weight:800;font-size:17px}.n{color:#9aa6ac}.p{font:800 13px var(--font-heading)}
 
-/* services */
-.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.svc a{display:block;background:#fff;border:1px solid var(--stone);border-radius:12px;padding:14px;text-decoration:none;font:800 15px/1.25 var(--font-heading)}
-.svc a small{display:block;font:600 12.5px/1.4 var(--font-body);color:var(--slate);margin-top:4px}
+/* steps: vertical timeline */
+.tl{list-style:none;margin:6px 0 0;padding:0 0 0 18px;border-left:3px solid var(--copper);counter-reset:s}
+.tl li{counter-increment:s;position:relative;padding:0 0 18px 18px}
+.tl li:before{content:counter(s);position:absolute;left:-36px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--copper);color:#fff;font:800 14px/30px var(--font-heading);text-align:center}
+.tl b{display:block;font:800 15px var(--font-heading);text-transform:uppercase}.tl span{font-size:14.5px;color:#c9d3d8}
 
-/* steps */
-.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px;counter-reset:s}
-.steps li{counter-increment:s;background:var(--forest2);border-radius:14px;padding:16px 16px 16px 62px;position:relative}
-.steps li:before{content:counter(s);position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:var(--amber);color:#1b1500;font:800 16px/34px var(--font-heading);text-align:center}
-.steps b{display:block;font:800 16px var(--font-heading);color:#fff;margin-bottom:2px}.steps span{color:var(--stone);font-size:15px}
+/* work photos */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.work figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:var(--navy2)}
+.work img{width:100%;height:100%;object-fit:cover}
+.work figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font:600 11px/1.3 var(--font-body);color:#fff;background:linear-gradient(transparent,rgba(12,23,29,.85))}
+.vid .ph.v{aspect-ratio:16/9;min-height:170px;margin-top:10px}
 
 /* reviews */
 .rev{display:grid;gap:12px}
-.rcard{background:#fff;border:1px solid var(--stone);border-radius:14px;padding:16px}
-.stars{color:#f5b400;letter-spacing:2px;font-size:16px}.rcard p{margin:6px 0 10px;font-size:15px}.rcard small{color:var(--slate);font-weight:700}
-.sample{display:inline-block;background:#fff3cd;color:#7a5b00;border-radius:6px;padding:3px 8px;font:800 10px/1 var(--font-heading);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
-.sample-note{margin:14px 0 0;font:600 12px/1.4 var(--font-body);color:var(--slate);text-align:center}
+.rcard{background:var(--paper);border-left:6px solid var(--copper);border-radius:4px 16px 16px 4px;padding:14px 16px}
+.rcard p{margin:6px 0 8px;font-size:15.5px;font-weight:600}.rcard small{color:var(--mute);font-weight:600}
+.sample{display:inline-block;background:var(--navy);color:#fff;border-radius:4px;padding:3px 7px;font:800 10px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+.sample-note{margin:12px 0 0;font:500 12px/1.4 var(--font-body);color:var(--mute)}
+@media(min-width:760px){.rev{grid-template-columns:repeat(3,1fr)}.work figure{aspect-ratio:1}}
 
-/* quote form */
-.qform{background:#fff;color:var(--ink);border-radius:16px;padding:20px 18px;display:grid;gap:12px;margin-top:16px}
-.qform label{font:800 13px var(--font-heading);display:block;margin-bottom:6px}
-.qform input,.qform select{width:100%;height:52px;border-radius:12px;border:1.5px solid #b9c1ba;padding:0 14px;font:400 16px var(--font-body);background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
-.qform input:focus,.qform select:focus{outline:none;border-color:var(--forest);box-shadow:0 0 0 3px rgba(245,184,46,.5)}
-.qerr{color:#c62828;font-weight:700;margin:0;min-height:1.2em;font-size:14px}.qnote{margin:0;color:var(--slate);font-size:13px;text-align:center}
-.qdone{background:#fff;color:var(--ink);border-radius:16px;padding:22px 18px;margin-top:16px;text-align:center}.qdone h3{margin-bottom:6px}
-.qdone .btn-call{margin-top:10px}
+/* quote form: short (4 fields) */
+.qgrid{display:grid;gap:18px}
+.qform{background:var(--cream);color:var(--navy);border-radius:4px 22px 4px 22px;padding:20px 18px;display:grid;gap:12px}
+.qform label{font:700 12px var(--font-body);letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:5px}
+.qform input,.qform select{width:100%;height:52px;border-radius:10px;border:1.5px solid #b9b3a6;padding:0 14px;font:400 16px var(--font-body);background:#fff;color:var(--navy);-webkit-appearance:none;appearance:none}
+.qform select{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 20px) 23px,calc(100% - 14px) 23px;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.qform input:focus,.qform select:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(174,99,63,.35)}
+.qerr{color:#b3261e;font-weight:700;margin:0;min-height:1.2em;font-size:14px}.qnote{margin:0;color:var(--mute);font-size:13px;text-align:center}
+.qdone{background:var(--cream);color:var(--navy);border-radius:4px 22px 4px 22px;padding:22px 18px;text-align:center}.qdone h3{margin-bottom:6px}.qdone .btn{margin-top:12px}
 .hp{position:absolute;left:-9999px}
-.demo-note{font:600 12px/1.4 var(--font-body);color:#5b4500;background:#fff3cd;border-radius:8px;padding:8px 10px;margin:12px 0 0}
+.demo-note{font:600 12px/1.4 var(--font-body);color:#3b2b1f;background:#f3e6df;border-radius:8px;padding:8px 10px;margin:14px 0 0}
+.shop{font-size:15px;color:#d8e0e4}.shop h3{font-size:1rem;margin-bottom:8px;color:#fff}.shop table{border-collapse:collapse;margin:8px 0}.shop td{padding:2px 14px 2px 0}.shop a{color:var(--copper-hi)}
+@media(min-width:760px){.qgrid{grid-template-columns:1.2fr 1fr;align-items:start}}
 
-footer{background:#0a1220;color:#a9b8d0;padding:28px 0 40px;font-size:14px}
-footer a{color:#ffd77a}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--forest);border-top:1px solid #2b3f60;padding:10px 12px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
-.sticky .btn{min-height:52px}
+footer{background:var(--navy3);color:#9fb0b8;padding:26px 0 40px;font-size:13.5px}footer a{color:var(--copper-hi)}
 
-@media(min-width:760px){
-  .btns{flex-direction:row}.hero-copy{padding:110px 32px 44px}
-  .pas{grid-template-columns:repeat(3,1fr)}.plans{grid-template-columns:repeat(2,1fr)}.rev{grid-template-columns:repeat(3,1fr)}
-  .svc{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:repeat(2,1fr)}
-  .strip{grid-template-columns:1fr 1fr}.sticky{display:none}body{padding-bottom:0}
-}
+/* sticky bottom bar: call = primary */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;background:var(--navy);border-top:2px solid var(--copper);padding:9px 12px max(9px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1.5fr 1fr;gap:10px}
+.sticky .btn{min-height:50px;font-size:13.5px;padding:0 10px}.sticky .btn-main{box-shadow:none}
+@media(min-width:760px){.sticky{display:none}body{padding-bottom:0}}
 @media (prefers-reduced-motion:reduce){.askbtn:after,.pc-badge i,.pc-typing b{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <!-- DEMO BANNER: required so this mockup can never be mistaken for the real company -->
-<div class="demo" role="note" id="demo-banner"><b>DEMO</b> &mdash; built by <b>PerformCore</b> for <b>Matt's Auto Detail SWFL</b> as a sales sample. <b>Not affiliated with or official</b> to the company. Real site: <a href="https://www.mattsautodetailswfl.com" rel="noopener">mattsautodetailswfl.com</a></div>
+<div class="demo" role="note" id="demo-banner"><b>DEMO</b> &mdash; built by <b>PerformCore</b> for <b>Matt's Auto Detail SWFL</b> as a sales sample. <b>Not affiliated with or official.</b> Real site: <a href="https://www.mattsautodetailswfl.com" rel="noopener">mattsautodetailswfl.com</a></div>
 
 <header class="topbar" id="topbar">
   <div class="wrap">
-    <a class="logo" href="#top">Matt's Auto Detail SWFL<small>Demo mockup &middot; Naples, FL</small></a>
-    <div class="tb-actions">
-      <a class="topcall" href="tel:+12392417055" aria-label="Call (239) 241-7055"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call</a>
-      <button class="askbtn" id="askbtn" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span>Need a quick<br>answer?</span></button>
+    <a class="logo" href="#top" aria-label="Matt's Auto Detail SWFL demo mockup"><b>Matt's</b><small>Auto Detail SWFL &middot; demo</small></a>
+    <div class="tb">
+      <button class="askbtn" id="askbtn" type="button" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg><span>Need a quick<br>answer?</span></button>
+      <a class="topcall" href="tel:+12392417055" aria-label="Call (239) 241-7055"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
     </div>
   </div>
 </header>
@@ -212,168 +205,183 @@ footer a{color:#ffd77a}
 </div>
 
 <main id="top">
-<!-- HERO -->
+<!-- 1. HERO: guarantee headline, one-line proof, call + quote -->
 <section class="hero" aria-labelledby="h1">
-  <div class="ph" data-slot="hero" data-alt="A finished vehicle at the shop">
-    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
-    <b>Photo slot: hero background</b>
-    <span>Their finished car or an install in progress, 1600 px wide or more</span>
-  </div>
-  <div class="hero-copy">
-    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Lifetime-warranty tint*</span>
-    <h1 id="h1">Protect your car the right way in Naples. <em>Tint backed for life.*</em></h1>
-    <p class="sub">Ceramic coating, paint protection film, window tint, detailing and wraps at one Naples shop. Starting prices shown up front.</p>
-    <div class="btns">
-      <a class="btn btn-call" href="tel:+12392417055"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 241-7055</a>
-      <a class="btn btn-ghost" href="#quote">Get my free quote</a>
-    </div>
-    <ul class="trust"><li>100+ 5-star Google reviews (per their site)</li><li>Ceramic from $1,100</li><li>Tint from $225</li></ul>
-    <p class="fine">*From their site: the LLumar film they use for window tint carries a lifetime warranty against purpling, bubbling, peeling, cracking and delaminating. Their site does not publish a comparable warranty for ceramic coating, PPF or detailing, and it does not publish an "or it's free" guarantee. Headline wording is a PerformCore suggestion, not the company's own.</p>
+  <img class="hero-img" src="https://static.wixstatic.com/media/ec08e6_0790c7e388b54210952716cc9f395281~mv2.jpg/v1/fill/w_700,h_800,al_c,q_65/hero.jpg" alt="" width="700" height="800" fetchpriority="high" decoding="async">
+  <div class="wrap">
+    <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Naples, FL &middot; Detail &middot; Ceramic &middot; PPF &middot; Tint</span>
+    <h1 id="h1">Window tint <em>backed for life.*</em></h1>
+    <p class="sub">LLumar film with a lifetime warranty: no purple, no bubbles. Plus ceramic coating, PPF and detailing in Naples.</p>
+    <div class="cta"><a class="btn btn-main" href="tel:+12392417055"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 241-7055</a><a class="btn btn-alt" href="#quote">Get my free quote</a></div>
+    <p class="proof"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 100+ 5-star Google reviews <em>(their claim, per their site)</em></p>
+    <p class="fine">*Per their tint page: the LLumar film they use carries a lifetime warranty against purpling, bubbling, peeling, cracking and delaminating. Their site publishes no comparable warranty for ceramic, PPF or detailing and no "or it's free" guarantee. Headline wording is a PerformCore suggestion.</p>
   </div>
 </section>
 
-<!-- PROBLEM / AGITATE / ACTION -->
-<section class="sec" aria-labelledby="pasH">
+<!-- 2. PRICE MENU: every card ends in a CTA -->
+<section class="sec light" id="plans" aria-labelledby="plH">
   <div class="wrap">
-    <p class="eyebrow">Sound familiar?</p>
-    <h2 class="big" id="pasH">Naples is hard on a car's paint, glass and interior.</h2>
-    <div class="pas">
-      <div class="card"><span class="tag t1">The problem</span><h3>Heat, rock chips, bird etching and swirled paint.</h3><p>Their site: potholes, construction and debris, parking-lot dings, bird droppings, road tar, and summer sun beating on your car all day.</p></div>
-      <div class="card"><span class="tag t2">Waiting makes it worse</span><h3>A chip happens the moment debris hits.</h3><p>A ceramic coating won't stop rock chips; only paint protection film does. Their advice: don't wait until after the damage is done.</p></div>
-      <div class="card"><span class="tag t3">The fix</span><h3>One call, one honest quote.</h3><p>Tell them your vehicle and what you want to protect. They quote by size, condition and coverage, and prep the paint before anything goes on.</p></div>
-    </div>
-    <div class="promise">
-      <h3>Tint that won't purple or bubble. For life.*</h3>
-      <p>They install LLumar window film and say it has a lifetime warranty against bubbling, peeling, cracking, delaminating and color change. Every vehicle gets proper prep and decontamination first.</p>
-      <p class="fine">*Per their tint page. Their site doesn't publish a comparable warranty for ceramic coating, PPF or detailing; the team can tell you what's covered.</p>
-      <div class="btns" style="max-width:420px">
-        <a class="btn btn-call" href="tel:+12392417055">Call (239) 241-7055</a>
-        <a class="btn btn-ghost" href="#quote">Get my free quote</a>
+    <p class="eyebrow">Real prices, no hunting</p>
+    <h2 class="big" id="plH">Pick your protection</h2>
+    <div class="menu">
+      <article class="item">
+        <div class="row"><h3>Window tint</h3><div class="from"><small>from</small><strong>$225</strong></div></div>
+        <ul><li>LLumar film, <b>lifetime warranty</b>*</li><li>Cooler car, more privacy</li><li>Heat Protection Package (ceramic film, windshield too): ask for price</li></ul>
+        <a class="btn btn-main" href="#quote" data-pest="Window tint">Tint quote</a>
+        <a class="tel" href="tel:+12392417055">or call (239) 241-7055</a>
+      </article>
+      <article class="item">
+        <div class="row"><h3>Ceramic coating</h3><div class="from"><small>from</small><strong>$1,100</strong></div></div>
+        <table class="sizes"><thead><tr><th>Vehicle</th><th>3-year</th><th>5-year</th></tr></thead><tbody>
+          <tr><td>Coupe / sedan</td><td><strong>$1,100</strong></td><td><strong>$1,500</strong></td></tr>
+          <tr><td>Midsize SUV</td><td><strong>$1,200</strong></td><td><strong>$1,600</strong></td></tr>
+          <tr><td>Truck / large SUV</td><td><strong>$1,300</strong></td><td><strong>$1,700</strong></td></tr></tbody></table>
+        <a class="btn btn-main" href="#quote" data-pest="Ceramic coating">Ceramic quote</a>
+        <a class="tel" href="tel:+12392417055">or call (239) 241-7055</a>
+      </article>
+      <article class="item">
+        <div class="row"><h3>Paint protection film</h3><div class="from"><small>full front</small><strong>$3,000</strong></div></div>
+        <ul><li><b>Full front:</b> hood, front bumper, both fenders, mirrors, light polish, 3-year ceramic</li><li><b>Full vehicle:</b> from <b>$6,000</b> (varies)</li><li>Stops rock chips; self-healing film</li></ul>
+        <a class="btn btn-main" href="#quote" data-pest="Paint protection film (PPF)">PPF quote</a>
+        <a class="tel" href="tel:+12392417055">or call (239) 241-7055</a>
+      </article>
+      <article class="item">
+        <div class="row"><h3>Auto detailing</h3><div class="from"><small>from</small><strong>$300</strong></div></div>
+        <ul><li>Interior &amp; exterior detail</li><li>Protection detail: clay bar + wax (about 6-8 months)</li><li>Takes about 1-6 hours</li></ul>
+        <a class="btn btn-main" href="#quote" data-pest="Auto detailing">Detail quote</a>
+        <a class="tel" href="tel:+12392417055">or call (239) 241-7055</a>
+      </article>
+      <div class="quoteonly item wide" style="border:0">
+        <h3>Paint correction &amp; vinyl wraps</h3>
+        <p>Listed services with no published price, so you get a quote from the shop.</p>
+        <a class="btn btn-main" href="#quote" data-pest="Paint correction">Ask for a quote</a>
       </div>
     </div>
+    <p class="note">General starting prices from their site; the exact price depends on vehicle size and condition, film or coating, and coverage. PPF overall can run $500 to $8,000+ per their FAQ. *Tint warranty per their tint page. Source: mattsautodetailswfl.com.</p>
+    <p class="proof"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 100+ 5-star Google reviews <em>(their claim, per their site)</em></p>
   </div>
 </section>
 
-<!-- PRICES (their real published starting prices) -->
-<section class="sec" style="padding-top:0" id="plans" aria-labelledby="plH">
+<!-- 3. GUARANTEE BAND -->
+<section class="band" aria-labelledby="gH">
   <div class="wrap">
-    <p class="eyebrow">Real prices, up front</p>
-    <h2 class="big" id="plH">Starting prices</h2>
-    <p class="lead">Published on their site and shown up front here, so visitors don't have to hunt for them.</p>
-    <div class="plans">
-      <div class="plan"><div><h3>Window tint</h3><small>Heat Protection Package (ceramic film): price not published</small></div><strong>from $225</strong></div>
-      <div class="plan"><div><h3>Auto detailing</h3><small>Interior &amp; exterior, or protection detail</small></div><strong>from $300</strong></div>
-      <div class="plan"><div><h3>Ceramic coating (3-year)</h3><small>Coupe/sedan $1,100 &middot; Midsize SUV $1,200 &middot; Truck/Large SUV $1,300</small></div><strong>from $1,100</strong></div>
-      <div class="plan"><div><h3>Ceramic coating (5-year)</h3><small>Coupe/sedan $1,500 &middot; Midsize SUV $1,600 &middot; Truck/Large SUV $1,700</small></div><strong>from $1,500</strong></div>
-      <div class="plan"><div><h3>PPF: full front</h3><small>Hood, front bumper, front fenders, mirrors, light polish, 3-year ceramic</small></div><strong>$3,000</strong></div>
-      <div class="plan"><div><h3>PPF: full vehicle</h3><small>Varies by customer</small></div><strong>from $6,000</strong></div>
-    </div>
-    <p class="plan-note">General prices from their site; price depends on vehicle size and condition, film or coating, and coverage, and the shop gives an exact quote. PPF overall can run $500 to $8,000+ per their FAQ; PPF removal $500 to $3,500. Vinyl wrap and paint correction prices are not published. Source: mattsautodetailswfl.com.</p>
+    <h2 id="gH">Tint backed for life.*</h2>
+    <p>LLumar film: no bubbling, peeling, cracking, delaminating or color change, per their lifetime warranty. Every car is prepped before film or coating goes on.</p>
+    <p class="fine">*Per their tint page. Not a PerformCore promise; the shop confirms what's covered.</p>
+    <div class="cta"><a class="btn btn-main" href="tel:+12392417055"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 241-7055</a><a class="btn btn-alt" href="#quote">Get my free quote</a></div>
   </div>
 </section>
 
-<!-- VIDEO + PHOTOS -->
-<section class="sec dark vid" id="video" aria-labelledby="vh">
+<!-- 4. WHICH PROTECTION -->
+<section class="sec light" aria-labelledby="cmH">
   <div class="wrap">
-    <p class="eyebrow">Watch (45 seconds)</p>
-    <h2 class="big" id="vh">See the prep behind the finish.</h2>
-    <p class="lead">A short phone video of the owner at the shop: "Here's exactly what we do before the film or coating goes on, and what you get after."</p>
-    <div class="ph v" data-slot="video">
-      <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
-      <b>Video slot: 45-second intro</b>
-      <span>16:9 .mp4 under 50 MB. Ends with "tap to call".</span>
-    </div>
-    <div class="strip">
-      <div class="ph" data-slot="work1" data-alt="A PPF or ceramic coating install"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Photo slot: install in progress</b><span>4:3, 1200 px wide or more</span></div>
-      <div class="ph" data-slot="work2" data-alt="A finished vehicle"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Photo slot: finished vehicle</b><span>4:3, 1200 px wide or more</span></div>
-    </div>
+    <p class="eyebrow">Which one do I need?</p>
+    <h2 class="big" id="cmH">Protection levels</h2>
+    <table class="cmp"><thead><tr><th></th><th>Tint</th><th>Ceramic</th><th>PPF</th></tr></thead><tbody>
+      <tr><td>Cooler interior</td><td class="y">&#10003;</td><td class="n">&ndash;</td><td class="n">&ndash;</td></tr>
+      <tr><td>Gloss + easy washing</td><td class="n">&ndash;</td><td class="y">&#10003;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Stops rock chips</td><td class="n">&ndash;</td><td class="n">No</td><td class="y">&#10003;</td></tr>
+      <tr><td>Self-heals light swirls</td><td class="n">&ndash;</td><td class="n">&ndash;</td><td class="y">&#10003;</td></tr>
+      <tr><td>Starts at</td><td class="p">$225</td><td class="p">$1,100</td><td class="p">$3,000</td></tr>
+    </tbody></table>
+    <p class="note">Based on how their site describes each service. They say a coating won't stop rock chips and that PPF is the only protection that does; for the best of both they put ceramic on top of PPF. Not sure? The chat can help.</p>
+    <div class="cta"><a class="btn btn-main" href="tel:+12392417055"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 241-7055</a><a class="btn btn-alt" href="#quote">Get my free quote</a></div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="sec" id="services" aria-labelledby="svH">
-  <div class="wrap">
-    <p class="eyebrow">What they do</p>
-    <h2 class="big" id="svH">Services</h2>
-    <div class="svc">
-      <a href="#quote" data-pest="Ceramic coating">Ceramic coating<small>3-year and 5-year, with paint prep</small></a>
-      <a href="#quote" data-pest="Paint protection film (PPF)">Paint protection film<small>Hood to full vehicle, plotter-cut kits</small></a>
-      <a href="#quote" data-pest="Window tint">Window tint<small>LLumar film, lifetime warranty</small></a>
-      <a href="#quote" data-pest="Auto detailing">Auto detailing<small>Interior &amp; exterior, protection detail</small></a>
-      <a href="#quote" data-pest="Paint correction">Paint correction<small>Swirls, holograms, oxidation</small></a>
-      <a href="#quote" data-pest="Vinyl wrap">Vinyl car wraps<small>Color-change wraps</small></a>
-      <a href="#quote" data-pest="Maintenance detail">Maintenance detail<small>The one service they do mobile</small></a>
-    </div>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
+<!-- 5. HOW IT WORKS -->
 <section class="sec dark" aria-labelledby="hwH">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
-    <h2 class="big" id="hwH">Four simple steps.</h2>
-    <ol class="steps">
-      <li><b>Call or tap for a free quote</b><span>Tell them your color, year, make and model and what you want.</span></li>
-      <li><b>Get an honest quote</b><span>Priced by size, condition and the coverage you choose.</span></li>
-      <li><b>Prep, then install</b><span>Wash, decontamination, clay and polish before coating or film; tint glass is prepped and the film post-heated.</span></li>
-      <li><b>Final inspection</b><span>They check panels and edges before you pick up the car.</span></li>
+    <h2 class="big" id="hwH">Four steps</h2>
+    <ol class="tl">
+      <li><b>Call or tap for a quote</b><span>Tell them your car and what you want.</span></li>
+      <li><b>Get a straight price</b><span>By size, condition and coverage.</span></li>
+      <li><b>Prep, then install</b><span>Wash, decontaminate, clay and polish before coating or film.</span></li>
+      <li><b>Final inspection</b><span>They check panels and edges before pickup.</span></li>
     </ol>
+    <div class="cta"><a class="btn btn-main" href="tel:+12392417055"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 241-7055</a><a class="btn btn-alt" href="#quote">Get my free quote</a></div>
   </div>
 </section>
 
-<!-- REVIEWS (SAMPLE) -->
-<section class="sec" aria-labelledby="rvH">
+<!-- 6. THEIR WORK + VIDEO SLOT -->
+<section class="sec dark vid" style="padding-top:0" aria-labelledby="wkH">
+  <div class="wrap">
+    <h2 class="big" id="wkH">The work</h2>
+    <div class="work">
+      <figure><img src="https://static.wixstatic.com/media/ec08e6_0790c7e388b54210952716cc9f395281~mv2.jpg/v1/fill/w_520,h_650,al_c,q_65/ppf.jpg" alt="PPF being installed on a hood" loading="lazy" decoding="async" width="520" height="650"><figcaption>PPF install. Photo from their site.</figcaption></figure>
+      <figure><img src="https://static.wixstatic.com/media/ec08e6_3e35afb87e5d43519ea2eea0f01ae57a~mv2.jpg/v1/fill/w_520,h_650,al_c,q_65/truck.jpg" alt="A lifted black pickup outside the shop" loading="lazy" decoding="async" width="520" height="650"><figcaption>Vehicle at the shop. Photo from their site.</figcaption></figure>
+    </div>
+    <div class="ph v" data-slot="video">
+      <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+      <b>Video slot: 45-second intro</b>
+      <span>"Here's what we do before the film goes on." Ends with "tap to call".</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7. REVIEWS (SAMPLE) -->
+<section class="sec light" aria-labelledby="rvH">
   <div class="wrap">
     <p class="eyebrow">Reviews</p>
-    <h2 class="big" id="rvH">What customers say.</h2>
+    <h2 class="big" id="rvH">What customers say</h2>
     <div class="rev">
       <!-- SAMPLE ONLY: replace with the company's real Google reviews (with permission). Not real customers. -->
-      <div class="rcard"><span class="sample">Sample review</span><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample text: on time, clear communication, and the paint looks incredible."</p><small>Sample customer, Naples</small></div>
-      <div class="rcard"><span class="sample">Sample review</span><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample text: they explained the difference between coating and film and never pushed me."</p><small>Sample customer, Bonita Springs</small></div>
-      <div class="rcard"><span class="sample">Sample review</span><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>"Sample text: the car is so much cooler inside after the tint."</p><small>Sample customer, Estero</small></div>
+      <div class="rcard"><span class="sample">Sample</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>"Sample text: on time, clear communication, and the paint looks incredible."</p><small>Sample customer, Naples</small></div>
+      <div class="rcard"><span class="sample">Sample</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>"Sample text: they explained coating vs film and never pushed me."</p><small>Sample customer, Bonita Springs</small></div>
+      <div class="rcard"><span class="sample">Sample</span><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>"Sample text: the car is so much cooler inside after the tint."</p><small>Sample customer, Estero</small></div>
     </div>
-    <p class="sample-note">SAMPLE placeholders, not real reviews. Their site says they have 100+ 5-star Google reviews; replace these with the real ones (with permission) before any public use.</p>
+    <p class="sample-note">SAMPLE placeholders, not real reviews. Their site claims 100+ 5-star Google reviews; swap in the real ones (with permission) before any public use.</p>
+    <div class="cta"><a class="btn btn-main" href="tel:+12392417055"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call (239) 241-7055</a><a class="btn btn-alt" href="#quote">Get my free quote</a></div>
   </div>
 </section>
 
-<!-- QUOTE FORM (secondary CTA) -->
+<!-- 8. SHORT QUOTE FORM: name, phone, vehicle, service -->
 <section class="sec dark" id="quote" aria-labelledby="qH">
-  <div class="wrap">
-    <p class="eyebrow">Free quote</p>
-    <h2 class="big" id="qH">Get your free quote.</h2>
-    <p class="lead">A few taps and you're done. Or just call or text (239) 241-7055.</p>
-    <form class="qform" id="qform" novalidate>
-      <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" id="q-web" tabindex="-1" autocomplete="off"></label></div>
-      <div><label for="q-svc">What do you need?</label>
-        <select id="q-svc"><option value="">Choose one</option><option>Ceramic coating</option><option>Paint protection film (PPF)</option><option>Window tint</option><option>Auto detailing</option><option>Paint correction</option><option>Vinyl wrap</option><option>Maintenance detail</option><option>Not sure</option></select></div>
-      <div><label for="q-name">Your name</label><input id="q-name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="Name"></div>
-      <div><label for="q-phone">Best phone number</label><input id="q-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(239) 555-0123"></div>
-      <p class="qerr" id="q-err" role="alert"></p>
-      <button class="btn btn-call" type="submit" id="q-btn">Get my free quote</button>
-      <p class="qnote">No email needed.</p>
-    </form>
-    <div class="qdone" id="qdone" hidden tabindex="-1">
-      <h3>Got it, thank you!</h3>
-      <p>Demo only: saved to the demo list in this browser. Nothing was sent to anyone.</p>
-      <a class="btn btn-call" href="tel:+12392417055">Need them sooner? Call (239) 241-7055</a>
+  <div class="wrap qgrid">
+    <div>
+      <p class="eyebrow">Free quote</p>
+      <h2 class="big" id="qH">Get your free quote.</h2>
+      <p class="lead">4 quick fields. No email needed. Or call or text (239) 241-7055.</p>
+      <form class="qform" id="qform" novalidate>
+        <div class="hp" aria-hidden="true"><label>Leave blank<input type="text" id="q-web" tabindex="-1" autocomplete="off"></label></div>
+        <div><label for="q-name">Your name</label><input id="q-name" type="text" autocomplete="name" autocapitalize="words" maxlength="80" placeholder="Name"></div>
+        <div><label for="q-phone">Best phone number</label><input id="q-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="(239) 555-0123"></div>
+        <div><label for="q-veh">Vehicle (optional)</label><input id="q-veh" type="text" autocapitalize="words" maxlength="120" placeholder="Year, make, model"></div>
+        <div><label for="q-svc">Service</label>
+          <select id="q-svc"><option value="">Choose one</option><option>Window tint</option><option>Ceramic coating</option><option>Paint protection film (PPF)</option><option>Auto detailing</option><option>Paint correction</option><option>Vinyl wrap</option><option>Maintenance detail</option><option>Not sure</option></select></div>
+        <p class="qerr" id="q-err" role="alert"></p>
+        <button class="btn btn-main" type="submit" id="q-btn">Get my free quote</button>
+        <p class="qnote">The shop replies by call or text.</p>
+      </form>
+      <div class="qdone" id="qdone" hidden tabindex="-1">
+        <h3>Got it, thank you!</h3>
+        <p>Demo only: saved to the demo list in this browser. Nothing was sent to anyone.</p>
+        <a class="btn btn-main" href="tel:+12392417055">Need them sooner? Call (239) 241-7055</a>
+      </div>
+      <p class="demo-note">DEMO: this form only saves to a demo list in your own browser. It does not email, text or contact Matt's Auto Detail SWFL or anyone.</p>
     </div>
-    <p class="demo-note">DEMO: this form only saves to a demo list in your own browser. It does not email, text or contact Matt's Auto Detail SWFL or anyone.</p>
+    <div class="shop">
+      <h3>Visit the shop</h3>
+      <p>1301 Rail Head Blvd STE 5<br>Naples, FL</p>
+      <table><tr><td>Mon-Fri</td><td>8am-6pm</td></tr><tr><td>Saturday</td><td>Closed</td></tr><tr><td>Sunday</td><td>8am-6pm</td></tr></table>
+      <p>Call or text <a href="tel:+12392417055">(239) 241-7055</a>. Only the maintenance package is mobile; everything else is done at the shop.</p>
+      <p class="proof"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 100+ 5-star Google reviews <em>(their claim, per their site)</em></p>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <strong style="color:#fff;font-family:var(--font-heading)">DEMO MOCKUP &mdash; not the real Matt's Auto Detail SWFL website</strong><br>
-    Built by PerformCore (Naples, FL) as a free sales sample for Matt's Auto Detail SWFL. Not affiliated with, endorsed by, or published by the company.<br>
-    Services, prices, hours, address and phone number are taken from their public site, <a href="https://www.mattsautodetailswfl.com" rel="noopener">mattsautodetailswfl.com</a>. Photos, video and reviews here are placeholders.<br>
-    Their phone: <a href="tel:+12392417055">(239) 241-7055</a> &middot; 1301 Rail Head Blvd STE 5, Naples, FL &middot; Mon-Fri 8am-6pm, Sat closed, Sun 8am-6pm
+    <strong style="color:#fff">DEMO MOCKUP &mdash; not the real Matt's Auto Detail SWFL website.</strong><br>
+    Built by PerformCore (Naples, FL) as a free sales sample. Not affiliated with, endorsed by, or published by the company. Services, prices, hours, address, phone and the two shop photos come from their public site, <a href="https://www.mattsautodetailswfl.com" rel="noopener">mattsautodetailswfl.com</a> (photos are hotlinked from it). The wordmark is plain text, not their logo. Video and reviews are placeholders.
   </div>
 </footer>
 
 <nav class="sticky" aria-label="Call or get a free quote">
-  <a class="btn btn-call" href="tel:+12392417055"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Tap to call</a>
-  <a class="btn btn-ghost" href="#quote">Free quote</a>
+  <a class="btn btn-main" href="tel:+12392417055"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Call now</a>
+  <a class="btn btn-alt" href="#quote">Quote</a>
 </nav>
 
 <script src="bot.js"></script>
@@ -420,7 +428,7 @@ footer a{color:#ffd77a}
     if (digits.length !== 10) { err.textContent = "Please add a 10-digit phone number."; document.getElementById("q-phone").focus(); return; }
     var btn = document.getElementById("q-btn"); btn.disabled = true; btn.textContent = "Saving…";
     var pretty = "(" + digits.slice(0, 3) + ") " + digits.slice(3, 6) + "-" + digits.slice(6);
-    fetch("api/quote-demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: name, phone: pretty, service: document.getElementById("q-svc").value || "Not specified", details: "Landing page quote form (demo)", website: document.getElementById("q-web").value }) })
+    fetch("api/quote-demo", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: name, phone: pretty, service: document.getElementById("q-svc").value || "Not specified", details: "Vehicle: " + (document.getElementById("q-veh").value.trim().slice(0, 120) || "not given") + " (landing page quote form, demo)", website: document.getElementById("q-web").value }) })
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j.ok) throw 0; f.hidden = true; done.hidden = false; done.focus(); })
       .catch(function () { err.textContent = "Couldn't save that just now. Please call (239) 241-7055."; btn.disabled = false; btn.textContent = "Get my free quote"; });
