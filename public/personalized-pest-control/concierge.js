@@ -88,6 +88,7 @@
     }, 280);
   }
 
+  window.PC_ASK = function (q) { send(q); };
   form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
 
   // Voice (optional, Web Speech API)
